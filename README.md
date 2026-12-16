@@ -24,6 +24,10 @@ den-saak-kg/
 
 **[Открыть DEN SAAK KG](https://ramina-lop.github.io/ecoveldanava_hackathon/)**
 
+
+## 📺 Сайт
+**[Просмотр Презентации](https://canva.link/sdbfglsz2a5wvfi)**
+
 ## 📊 Источники и достоверность данных
 
 В проекте используются открытые материалы следующих организаций:
