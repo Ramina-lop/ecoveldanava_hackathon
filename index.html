@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEN SAAK KG — Здоровье не должно зависеть от географии</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Экстренная панель -->
+  <div class="emergency-bar" role="region" aria-label="Экстренные службы Кыргызстана">
+    <div class="container emergency-inner">
+      <div class="emergency-title" data-i18n="emergency_title">
+        🚨 Экстренные службы Кыргызстана (круглосуточно, бесплатно):
+      </div>
+      <div class="emergency-actions">
+        <div class="emergency-chip">
+          <a href="tel:103" class="tel-link" aria-label="Позвонить в скорую помощь 103">📞 103 — Скорая</a>
+          <button type="button" class="copy-btn" data-copy="103" title="Скопировать номер 103">📋</button>
+        </div>
+        <div class="emergency-chip">
+          <a href="tel:112" class="tel-link" aria-label="Позвонить в службу спасения 112">🆘 112 — Единая служба</a>
+          <button type="button" class="copy-btn" data-copy="112" title="Скопировать номер 112">📋</button>
+        </div>
+        <div class="emergency-chip">
+          <a href="tel:113" class="tel-link" aria-label="Позвонить на горячую линию ФОМС 113">🏥 113 — Горячая линия ФОМС</a>
+          <button type="button" class="copy-btn" data-copy="113" title="Скопировать номер 113">📋</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Шапка -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand">
+        <span class="brand-badge">KG</span>
+        <div>
+          <strong>DEN SAAK KG</strong>
+          <small data-i18n="brand_sub">Прототип навигатора здравоохранения</small>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#problem" data-i18n="nav_problem">Проблема</a>
+        <a href="#solution" data-i18n="nav_solution">Решение</a>
+        <a href="#map-section" data-i18n="nav_map">Карта КР</a>
+        <a href="#stats" data-i18n="nav_stats">Цифры</a>
+        <a href="#prototype" data-i18n="nav_proto">Прототип MVP</a>
+        <a href="#sources" data-i18n="nav_sources">Источники</a>
+      </nav>
+
+      <div class="header-controls">
+        <button id="langToggle" class="lang-btn" type="button" aria-label="Переключить язык">RU / KG</button>
+        <button id="menuToggle" class="burger-btn" type="button" aria-label="Открыть меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Секция 1: HERO -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="hackathon-pill" data-i18n="hero_pill">HACKATHON PROTOTYPE • ЦИФРОВОЕ ЗДРАВООХРАНЕНИЕ КР</span>
+          <h1 data-i18n="hero_title">Здоровье не должно зависеть от географии</h1>
+          <p class="hero-lead" data-i18n="hero_sub">
+            Мы создаём единое цифровое пространство, которое объединяет жителей, медицинских специалистов и учреждения по всему Кыргызстану — от Бишкека и Оша до высокогорных сёл Нарына и Баткена.
+          </p>
+          <div class="hero-cta">
+            <a href="#prototype" class="btn btn-primary" data-i18n="btn_explore">Исследовать платформу</a>
+            <a href="#problem" class="btn btn-outline" data-i18n="btn_mission">Наша миссия</a>
+          </div>
+          <p class="disclaimer-inline" data-i18n="disclaimer_short">
+            ⚠️ Сайт носит информационно-справочный характер, является хакатон-прототипом и не заменяет консультацию врача.
+          </p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="visual-card">
+            <div class="visual-header">
+              <span>Контур связи: Пациент → Навигатор → Помощь</span>
+              <span class="status-dot">LIVE MVP</span>
+            </div>
+            <svg viewBox="0 0 560 280" class="hero-svg" role="img" aria-label="Схема связи регионов Кыргызстана">
+              <defs>
+                <linearGradient id="kgGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0f766e" />
+                  <stop offset="100%" stop-color="#0284c7" />
+                </linearGradient>
+              </defs>
+              <path d="M55,155 L115,120 L185,95 L265,70 L355,65 L455,85 L515,120 L485,165 L410,185 L335,175 L250,195 L165,215 L85,235 L40,210 Z"
+                    fill="url(#kgGrad)" fill-opacity="0.16" stroke="#0f766e" stroke-width="2.5" />
+              <line x1="255" y1="92" x2="155" y2="185" stroke="#0284c7" stroke-dasharray="5 5" stroke-width="2" />
+              <line x1="255" y1="92" x2="355" y2="132" stroke="#0284c7" stroke-dasharray="5 5" stroke-width="2" />
+              <line x1="255" y1="92" x2="455" y2="108" stroke="#0284c7" stroke-dasharray="5 5" stroke-width="2" />
+              <line x1="155" y1="185" x2="88" y2="215" stroke="#0284c7" stroke-dasharray="5 5" stroke-width="2" />
+
+              <circle cx="255" cy="92" r="9" fill="#0f766e" />
+              <text x="268" y="88" font-size="13" font-weight="700" fill="#0f172a">Бишкек (51 орг.)</text>
+
+              <circle cx="155" cy="185" r="8" fill="#0284c7" />
+              <text x="168" y="190" font-size="13" font-weight="700" fill="#0f172a">г. Ош (46 орг.)</text>
+
+              <circle cx="355" cy="132" r="7" fill="#d97706" />
+              <text x="368" y="136" font-size="12" font-weight="600" fill="#0f172a">Нарынская обл.</text>
+
+              <circle cx="88" cy="215" r="7" fill="#dc2626" />
+              <text x="98" y="232" font-size="12" font-weight="600" fill="#0f172a">Баткенская обл.</text>
+
+              <circle cx="455" cy="108" r="7" fill="#0f766e" />
+              <text x="395" y="100" font-size="12" font-weight="600" fill="#0f172a">Иссык-Куль</text>
+            </svg>
+            <div class="visual-metrics">
+              <div><strong>261</strong><span>медорганизация в системе ОМС (ФОМС, 2023)</span></div>
+              <div><strong>7 + 2</strong><span>областей и городов республиканского значения</span></div>
+              <div><strong>RU / KG</strong><span>двуязычная навигация по правам пациента</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция 2: ПРОБЛЕМА -->
+    <section id="problem" class="section section-alt">
+      <div class="container">
+        <div class="story-banner">
+          <span class="eyebrow">ИСТОРИЯ ИЗ РЕАЛЬНОСТИ</span>
+          <h2>Когда человеку в селе нужна помощь, но непонятно, с чего начать</h2>
+          <p>
+            Представьте жительницу Нарынской области, которой нужно показать ребёнка узкому специалисту или уточнить, какие анализы положены бесплатно по полису ОМС. Информация разбросана между PDF-таблицами ведомств, устными советами знакомых и сайтами, где сложно разобраться без подготовки. В результате человек теряет время, деньги на лишние поездки в областной центр или столицу и откладывает обращение к врачу.
+          </p>
+        </div>
+
+        <div class="barriers-grid">
+          <article class="barrier-card">
+            <span class="barrier-num">01</span>
+            <h3>Разрозненная медицинская информация</h3>
+            <p>Реестры медорганизаций, условия Программы государственных гарантий (ПГГ) и памятки для граждан находятся на разных государственных порталах в сложных форматах.</p>
+          </article>
+          <article class="barrier-card">
+            <span class="barrier-num">02</span>
+            <h3>Сложность поиска специалистов</h3>
+            <p>По данным обзора ВОЗ/ЕОЗП (2022–2023), концентрация врачей и узких специалистов в Бишкеке и Чуйской области заметно выше, чем в Нарынской и Баткенской областях.</p>
+          </article>
+          <article class="barrier-card">
+            <span class="barrier-num">03</span>
+            <h3>Региональный и языковой барьер</h3>
+            <p>Жителям отдалённых районов требуется понятная маршрутизация на кыргызском и русском языках: куда обращаться по месту приписки и когда положено направление.</p>
+          </article>
+          <article class="barrier-card">
+            <span class="barrier-num">04</span>
+            <h3>Недостаток понятной навигации</h3>
+            <p>Многие граждане не знают своих прав по ОМС, номеров горячих линий (113 — ФОМС) и алгоритма действий до очного визита к семейному врачу.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция 3: НАШ ВЗГЛЯД НА РЕШЕНИЕ -->
+    <section id="solution" class="section">
+      <div class="container">
+        <span class="eyebrow">АРХИТЕКТУРА РЕШЕНИЯ</span>
+        <h2>DEN SAAK KG — единый маршрут от вопроса к действию</h2>
+        <p class="section-desc">
+          Платформа не заменяет врача и не ставит диагнозы. Она переводит официальные правила системы здравоохранения Кыргызстана на понятный человеческий язык и связывает пользователя с проверенной маршрутизацией.
+        </p>
+
+        <div class="flow-steps">
+          <div class="flow-step">
+            <div class="step-icon">1️⃣</div>
+            <h3>Запрос или возрастной этап</h3>
+            <p>Пользователь выбирает категорию («Дети и подростки», «Взрослые», «Пожилые») или описывает задачу в AI-навигаторе.</p>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <div class="step-icon">2️⃣</div>
+            <h3>Проверка прав по ОМС и красных флагов</h3>
+            <p>Система проверяет экстренные симптомы (сразу предлагая 103/112) и подсказывает, какие услуги входят в Программу госгарантий.</p>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <div class="step-icon">3️⃣</div>
+            <h3>Карта, учреждение и подготовка к визиту</h3>
+            <p>Пользователь находит ЦСМ/ЦОВП или больницу в своём регионе, формирует список вопросов врачу и изучает опыт сообщества.</p>
+          </div>
+        </div>
+
+        <!-- Возрастная навигация -->
+        <div class="age-navigator">
+          <h3>Навигация от детства до старости</h3>
+          <div class="age-tabs" role="tablist">
+            <button type="button" class="age-tab active" data-age="children">👶 Дети и подростки</button>
+            <button type="button" class="age-tab" data-age="adults">🧑 Взрослые</button>
+            <button type="button" class="age-tab" data-age="seniors">👵 Пожилые (60+)</button>
+          </div>
+          <div id="ageContent" class="age-content"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция 4: КЫРГЫЗСТАН НА ОДНОЙ КАРТЕ -->
+    <section id="map-section" class="section section-alt">
+      <div class="container">
+        <span class="eyebrow">ГЕОГРАФИЯ ДОСТУПНОСТИ</span>
+        <h2>Кыргызстан на одной карте</h2>
+        <p class="section-desc">
+          Нажмите на регион или город республиканского значения, чтобы увидеть официальное количество медицинских организаций в системе ОМС (данные ФОМС КР, 2023 г.) и отфильтровать учреждения в прототипе.
+        </p>
+
+        <div class="map-layout">
+          <div class="regions-selector" id="regionButtons" aria-label="Выбор региона Кыргызстана"></div>
+          <div class="region-detail-panel" id="regionDetail"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция 5: ЗДОРОВЬЕ В ЦИФРАХ -->
+    <section id="stats" class="section">
+      <div class="container">
+        <span class="eyebrow">ПРОВЕРЕННАЯ СТАТИСТИКА</span>
+        <h2>Здоровье Кыргызстана в цифрах</h2>
+        <p class="section-desc">
+          Все показатели приведены строго с указанием первоисточника и года публикации. Демонстрационные метрики прототипа выделены отдельно.
+        </p>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-badge official">Официальные данные • ФОМС КР, 2023</span>
+            <div class="stat-number">261</div>
+            <div class="stat-label">Медицинская организация в реестре ОМС</div>
+            <p class="stat-note">Включая 98 стационаров, 66 ЦСМ, 26 ЦОВП, 36 стоматологических организаций и 11 частных медцентров.</p>
+          </div>
+
+          <div class="stat-card">
+            <span class="stat-badge official">Обзор ВОЗ / ЕОЗП, 2022–2023</span>
+            <div class="stat-number">~69–70%</div>
+            <div class="stat-label">Охват населения системой ОМС</div>
+            <p class="stat-note">По данным Европейской обсерватории по системам и политике здравоохранения (ВОЗ).</p>
+          </div>
+
+          <div class="stat-card">
+            <span class="stat-badge official">Минздрав КР / ЮНИСЕФ, 2022</span>
+            <div class="stat-number">~14 ‰</div>
+            <div class="stat-label">Смертность детей до 5 лет (на 1000 живорождений)</div>
+            <p class="stat-note">Снижение по сравнению с ~23 на 1000 в 2010 г. благодаря укреплению первичного звена и программ реформ.</p>
+          </div>
+
+          <div class="stat-card">
+            <span class="stat-badge demo">DEMO • Модель прототипа</span>
+            <div class="stat-number">3 шага</div>
+            <div class="stat-label">Маршрут пользователя до профильного ЦСМ</div>
+            <p class="stat-note">Демонстрационная метрика UX-прототипа DEN SAAK KG для презентации на хакатоне.</p>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <h3>Распределение медорганизаций ОМС по регионам (ФОМС КР, 2023 г.)</h3>
+          <div id="regionChart" class="bar-chart"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция 6 и 7: ПОПРОБУЙТЕ САМИ (ИНТЕРАКТИВНЫЙ ПРОТОТИП) -->
+    <section id="prototype" class="section section-alt">
+      <div class="container">
+        <span class="eyebrow">ИНТЕРАКТИВНЫЙ ПРОТОТИП MVP</span>
+        <h2>Попробуйте платформу DEN SAAK KG в действии</h2>
+        <p class="section-desc">
+          Внимание: карточки учреждений, профили специалистов и рейтинги ниже являются демонстрационными данными (<strong>DEMO</strong>) для показа работы интерфейса.
+        </p>
+
+        <div class="proto-tabs" role="tablist">
+          <button type="button" class="proto-tab active" data-tab="catalog">🏥 Учреждения и врачи (DEMO)</button>
+          <button type="button" class="proto-tab" data-tab="ai">🤖 Безопасный AI-навигатор</button>
+          <button type="button" class="proto-tab" data-tab="forum">💬 Сообщество и форум</button>
+          <button type="button" class="proto-tab" data-tab="pgg">📋 Навигатор прав по ОМС / ПГГ</button>
+        </div>
+
+        <!-- Вкладка 1: Каталог -->
+        <div id="tab-catalog" class="proto-panel active">
+          <div class="filters-bar">
+            <input type="search" id="searchInput" placeholder="Поиск по названию, городу или специальности..." aria-label="Поиск учреждений" />
+            <select id="regionFilter" aria-label="Фильтр по региону">
+              <option value="all">Все регионы</option>
+            </select>
+            <select id="typeFilter" aria-label="Фильтр по типу учреждения">
+              <option value="all">Все типы</option>
+              <option value="ЦСМ">ЦСМ (Центр семейной медицины)</option>
+              <option value="Больница">Стационар / Больница</option>
+              <option value="ЦОВП">ЦОВП</option>
+              <option value="Стоматология">Стоматология</option>
+            </select>
+          </div>
+          <div id="catalogGrid" class="catalog-grid"></div>
+        </div>
+
+        <!-- Вкладка 2: AI-навигатор -->
+        <div id="tab-ai" class="proto-panel">
+          <div class="ai-box">
+            <div class="ai-disclaimer">
+              🛡️ <strong>Важный дисклеймер:</strong> AI-навигатор не ставит диагнозы и не назначает лечение. Он помогает подготовить вопросы врачу и определить маршрут по системе ОМС. При опасных симптомах немедленно звоните <a href="tel:103">103</a> или <a href="tel:112">112</a>.
+            </div>
+            <div id="chatMessages" class="chat-messages">
+              <div class="msg bot">
+                Здравствуйте! Я AI-навигатор DEN SAAK KG. Опишите ваш вопрос (например: «как получить бесплатные анализы по ОМС в Нарыне» или «боль в груди и одышка»).
+              </div>
+            </div>
+            <div class="chat-presets">
+              <button type="button" class="preset-btn" data-prompt="Как пройти бесплатное обследование по Программе госгарантий?">Как пройти бесплатное обследование по ПГГ?</button>
+              <button type="button" class="preset-btn" data-prompt="Внезапная сильная боль в груди и слабость">Симптом: боль в груди (проверка красного флага)</button>
+              <button type="button" class="preset-btn" data-prompt="Какие вопросы задать семейному врачу на приёме?">Список вопросов семейному врачу</button>
+            </div>
+            <form id="chatForm" class="chat-form">
+              <input type="text" id="chatInput" placeholder="Введите ваш вопрос..." required />
+              <button type="submit" class="btn btn-primary">Отправить</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Вкладка 3: Форум -->
+        <div id="tab-forum" class="proto-panel">
+          <div class="forum-layout">
+            <form id="forumForm" class="forum-form">
+              <h3>Задать вопрос сообществу (анонимно)</h3>
+              <p class="small-note">Не публикуйте персональные данные и медицинские документы детей.</p>
+              <input type="text" id="forumAuthor" placeholder="Ваше имя или псевдоним (напр. Мама из Оша)" required />
+              <select id="forumCity">
+                <option value="Бишкек">Бишкек</option>
+                <option value="Ош">Ош</option>
+                <option value="Нарын">Нарын</option>
+                <option value="Каракол">Каракол</option>
+                <option value="Баткен">Баткен</option>
+              </select>
+              <select id="forumTag">
+                <option value="#ОМС">#ОМС</option>
+                <option value="#Педиатрия">#Педиатрия</option>
+                <option value="#Регионы">#Регионы</option>
+                <option value="#МентальноеЗдоровье">#МентальноеЗдоровье</option>
+              </select>
+              <textarea id="forumQuestion" rows="3" placeholder="Опишите ваш вопрос по навигации или опыту обращения..." required></textarea>
+              <button type="submit" class="btn btn-primary">Опубликовать вопрос</button>
+            </form>
+            <div id="forumList" class="forum-list"></div>
+          </div>
+        </div>
+
+        <!-- Вкладка 4: Навигатор ПГГ -->
+        <div id="tab-pgg" class="proto-panel">
+          <div class="pgg-card">
+            <h3>Проверьте доступность помощи по Программе государственных гарантий (ПГГ)</h3>
+            <p>Основано на Постановлении Кабинета Министров КР №493 от 21.09.2023 и памятке ФОМС КР.</p>
+            <div class="pgg-controls">
+              <label>
+                Ваш статус:
+                <select id="pggStatus">
+                  <option value="insured">Застрахованный гражданин (есть полис ОМС)</option>
+                  <option value="child">Ребёнок до 16 лет / беременная женщина / пенсионер</option>
+                  <option value="uninsured">Гражданин без полиса ОМС</option>
+                </select>
+              </label>
+              <label>
+                Тип обращения:
+                <select id="pggService">
+                  <option value="emergency">Экстренная и неотложная помощь</option>
+                  <option value="primary">Приём семейного врача в ЦСМ / ЦОВП</option>
+                  <option value="hospital">Плановая госпитализация по направлению</option>
+                </select>
+              </label>
+            </div>
+            <div id="pggResult" class="pgg-result"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция 8: БУДУЩЕЕ ПРОЕКТА -->
+    <section id="roadmap" class="section">
+      <div class="container">
+        <span class="eyebrow">ДОРОЖНАЯ КАРТА РАЗВИТИЯ</span>
+        <h2>Будущее платформы DEN SAAK KG</h2>
+        <div class="roadmap-grid">
+          <div class="road-item">
+            <strong>Этап 1 • Интеграция открытых реестров</strong>
+            <p>Автоматическая синхронизация с открытыми наборами данных ФОМС КР и порталом data.gov.kg (261+ медорганизация).</p>
+          </div>
+          <div class="road-item">
+            <strong>Этап 2 • Верификация специалистов</strong>
+            <p>Подключение проверки медицинских лицензий через государственную систему «Түндүк» (portal.tunduk.kg).</p>
+          </div>
+          <div class="road-item">
+            <strong>Этап 3 • Полноценный кыргызский интерфейс и голосовой ввод</strong>
+            <p>Адаптация для жителей отдалённых айылов, поддержка голосового поиска на кыргызском языке и офлайн-памятки.</p>
+          </div>
+          <div class="road-item">
+            <strong>Этап 4 • Связь с телемедициной</strong>
+            <p>Интеграция с пилотными инициативами телемедицины Минздрава КР для снижения транспортных расходов сельских пациентов.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция: ИСТОЧНИКИ И ДОСТОВЕРНОСТЬ ИНФОРМАЦИИ -->
+    <section id="sources" class="section section-alt">
+      <div class="container">
+        <span class="eyebrow">ПРОЗРАЧНОСТЬ И ПРОВЕРКА ФАКТОВ</span>
+        <h2>Источники и достоверность информации</h2>
+        <p class="section-desc">
+          Дата последней проверки источников: <strong>16.12.2026</strong>. Все материалы разделены по уровню достоверности.
+        </p>
+
+        <div class="sources-group">
+          <h3>1. Подтверждённые официальные данные (Кыргызская Республика и международные организации)</h3>
+          <div class="table-wrap">
+            <table class="sources-table">
+              <thead>
+                <tr>
+                  <th>Название источника</th>
+                  <th>Организация</th>
+                  <th>Год</th>
+                  <th>Ссылка</th>
+                  <th>Статус</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Здравоохранение — официальная статистика</td>
+                  <td>Национальный статистический комитет КР</td>
+                  <td>2023–2025</td>
+                  <td><a href="https://stat.gov.kg/ru/statistics/zdravoohranenie/" target="_blank" rel="noopener">stat.gov.kg</a></td>
+                  <td><span class="badge-ok">Подтверждено</span></td>
+                </tr>
+                <tr>
+                  <td>Открытая статистика здравоохранения (категория 263)</td>
+                  <td>Нацстатком КР</td>
+                  <td>2023–2025</td>
+                  <td><a href="https://stat.gov.kg/ru/opendata/category/263/" target="_blank" rel="noopener">stat.gov.kg/opendata</a></td>
+                  <td><span class="badge-ok">Подтверждено</span></td>
+                </tr>
+                <tr>
+                  <td>Реестр организаций здравоохранения и отчёты ОМС</td>
+                  <td>Фонд обязательного медицинского страхования (ФОМС КР)</td>
+                  <td>2023–2025</td>
+                  <td><a href="https://foms.kg/" target="_blank" rel="noopener">foms.kg</a></td>
+                  <td><span class="badge-ok">Подтверждено</span></td>
+                </tr>
+                <tr>
+                  <td>Программа государственных гарантий (ПГГ, Пост. КМ №493)</td>
+                  <td>ФОМС при Минздраве КР</td>
+                  <td>2023</td>
+                  <td><a href="https://foms.kg/guaratees/" target="_blank" rel="noopener">foms.kg/guaratees</a></td>
+                  <td><span class="badge-ok">Подтверждено</span></td>
+                </tr>
+                <tr>
+                  <td>Памятка гражданина по медицинским услугам (горячая линия 113)</td>
+                  <td>ФОМС при Минздраве КР</td>
+                  <td>2023–2025</td>
+                  <td><a href="https://foms.kg/ru/pamyatka/" target="_blank" rel="noopener">foms.kg/ru/pamyatka</a></td>
+                  <td><span class="badge-ok">Подтверждено</span></td>
+                </tr>
+                <tr>
+                  <td>Открытые данные организаций здравоохранения КР</td>
+                  <td>Портал открытых данных КР (data.gov.kg)</td>
+                  <td>2023–2025</td>
+                  <td><a href="https://www.data.gov.kg/ru/dataset/cetn-oprahn3aunn-3dpabooxpahehnr-kbiprbi3ckon-pecny6jinkn" target="_blank" rel="noopener">data.gov.kg</a></td>
+                  <td><span class="badge-ok">Подтверждено</span></td>
+                </tr>
+                <tr>
+                  <td>Цифровое здравоохранение и э-Здоровье</td>
+                  <td>Центр электронного здравоохранения при Минздраве КР</td>
+                  <td>2023–2025</td>
+                  <td><a href="https://cez.med.kg/" target="_blank" rel="noopener">cez.med.kg</a></td>
+                  <td><span class="badge-ok">Подтверждено</span></td>
+                </tr>
+                <tr>
+                  <td>Проверка медицинских лицензий через «Түндүк»</td>
+                  <td>Государственный портал электронных услуг КР</td>
+                  <td>2024–2025</td>
+                  <td><a href="https://portal.tunduk.kg/public_services/opisanie/6323917" target="_blank" rel="noopener">portal.tunduk.kg</a></td>
+                  <td><span class="badge-ok">Подтверждено</span></td>
+                </tr>
+                <tr>
+                  <td>Единая дежурно-диспетчерская служба 112</td>
+                  <td>МЧС Кыргызской Республики (СУКС)</td>
+                  <td>2024–2025</td>
+                  <td><a href="https://www.suks.mes.gov.kg/" target="_blank" rel="noopener">suks.mes.gov.kg</a></td>
+                  <td><span class="badge-ok">Подтверждено</span></td>
+                </tr>
+                <tr>
+                  <td>Административно-территориальное устройство КР</td>
+                  <td>Госагентство по земельным ресурсам / МКК КР</td>
+                  <td>2025</td>
+                  <td><a href="https://mkk.gov.kg/ru/wp-content/uploads/2025/11/АТУ-рус.pdf" target="_blank" rel="noopener">mkk.gov.kg (PDF)</a></td>
+                  <td><span class="badge-ok">Подтверждено</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sources-group">
+          <h3>2. Научные и международные аналитические материалы</h3>
+          <ul class="source-list">
+            <li><strong>Kyrgyzstan: Health System Summary</strong> — WHO / European Observatory on Health Systems and Policies (2022–2026): <a href="https://eurohealthobservatory.who.int/publications/i/kyrgyzstan-health-system-summary-2026" target="_blank" rel="noopener">eurohealthobservatory.who.int</a> (Статус: Научный обзор).</li>
+            <li><strong>Показатели здоровья детей Кыргызстана</strong> — UNICEF Data (2022–2025): <a href="https://data.unicef.org/country/kgz/" target="_blank" rel="noopener">data.unicef.org/country/kgz</a> (Статус: Международная статистика).</li>
+            <li><strong>Демография и здоровье населения Кыргызстана</strong> — UNFPA Data (2023–2025): <a href="https://www.unfpa.org/data/KG" target="_blank" rel="noopener">unfpa.org/data/KG</a> (Статус: Международная статистика).</li>
+            <li><strong>Reproductive Health and Reproductive Behavior in the Kyrgyz Republic</strong> — UNFPA Kyrgyzstan: <a href="https://kyrgyzstan.unfpa.org/en/publications/reproductive-health-and-reproductive-behavior-kyrgyz-republic-analysis-2entityentity9" target="_blank" rel="noopener">kyrgyzstan.unfpa.org</a> (Статус: Исследование).</li>
+          </ul>
+        </div>
+
+        <div class="sources-group">
+          <h3>3. Демонстрационные данные (DEMO) и 4. Информация, требующая проверки</h3>
+          <ul class="source-list">
+            <li><strong>Демонстрационные данные (DEMO):</strong> карточки отдельных учреждений («ЦСМ №5», «Стоматология №5»), имена врачей, графики приёма, пользовательские рейтинги и ветки форума созданы исключительно для демонстрации функционала прототипа в рамках хакатона.</li>
+            <li><strong>Требует дополнительной проверки при масштабировании:</strong> актуальное расписание врачей в районных ЦСМ/ФАП и наличие узких специалистов в реальном времени требуют подключения живого API Центра электронного здравоохранения (cez.med.kg).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция 9: КОМАНДА И КОНТАКТЫ -->
+    <section id="team" class="section">
+      <div class="container team-box">
+        <div>
+          <span class="eyebrow">КОМАНДА ПРОЕКТА</span>
+          <h2>DEN SAAK KG — команда хакатона</h2>
+          <p>Мы объединили продуктовую аналитику, открытые государственные данные Кыргызстана и современный фронтенд, чтобы сделать навигацию по медицине понятной для каждого жителя страны.</p>
+          <p class="small-note">Контакты для жюри и партнёров: <strong>team@densaak-demo.kg</strong> • Бишкек, Кыргызстан</p>
+        </div>
+        <div class="team-roles">
+          <div class="role-chip">Product & Research • Анализ данных ФОМС/ВОЗ</div>
+          <div class="role-chip">UX/UI Design • Доступность RU/KG</div>
+          <div class="role-chip">Frontend & AI Logic • Интерактивный прототип</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>DEN SAAK KG</strong> — демонстрационный прототип навигатора здравоохранения Кыргызстана.</p>
+      <p>Сайт носит информационно-справочный характер и не заменяет консультацию врача. Экстренная помощь: <a href="tel:103">103</a>, <a href="tel:112">112</a>, горячая линия ФОМС: <a href="tel:113">113</a>.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
